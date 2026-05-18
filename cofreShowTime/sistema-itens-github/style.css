@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #1e1e1e;
+  color: white;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: #2b2b2b;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #444;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #ffcc00;
+}
+
+.item {
+  display: inline-block;
+  margin: 10px;
+  text-align: center;
+}
+
+.item img {
+  width: 120px;
+  border: 2px solid #666;
+  border-radius: 10px;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📦 Sistema de Estoque</h1>
+
+    <div class="card">
+      <h2>Golds Disponível</h2>
+      <p id="golds"></p>
+    </div>
+
+    <div class="card">
+      <h2>Coins Disponível</h2>
+      <p id="coins"></p>
+    </div>
+
+    <div class="card">
+      <h2>Itens Disponíveis</h2>
+      <div id="itens"></div>
+    </div>
+  </div>
+
+  <script>
+    async function carregarDados() {
+      const resposta = await fetch('data.json');
+      const dados = await resposta.json();
+
+      document.getElementById('golds').innerText =
+        dados.golds.toLocaleString('pt-BR');
+
+      document.getElementById('coins').innerText =
+        dados.coins.toLocaleString('pt-BR');
+
+      const itensDiv = document.getElementById('itens');
+      itensDiv.innerHTML = '';
+
+      dados.itens.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'item';
+
+        div.innerHTML = `
+          <img src="${item.imagem}" alt="${item.nome}">
+          <p>${item.nome}</p>
+        `;
+
+        itensDiv.appendChild(div);
+      });
+    }
+
+    carregarDados();
+  </script>
+</body>
+</html>
